@@ -184,4 +184,5 @@ Output yang dihasilkan:
 4. **Timeline JSON** siap untuk diimplementasikan ke Three.js/render pipeline
 
 ---
-*Skill ini menggabungkan antialgorithm principles dari mankidev/antialgorithm dengan 9 pillar easy-explainer-3d-style untuk menghasilkan video narasi yang tidak hanya cerita yang bagus tetapi juga visual yang konsisten dan profesional.*
+*Skill ini menggabungkan antialgorithm principles dari mankidev/antialgorithm dengan 9 pillar easy-explainer-3d-style untuk menghasilkan video narasi yang tidak hanya cerita yang bagus tetapi juga visual yang konsisten dan profesional.*### Aturan Penulisan Angka
+Semua angka dalam narasi wajib ditulis sebagai kata dalam Bahasa Indonesia (misal: 300.000 → tiga ratus ribu, 2.500 → dua ribu lima ratus). Aturan ini berlaku untuk semua narasi random fact dan narasi lainnya untuk menghindari kebingungan pembaca suara AI Indonesia.
