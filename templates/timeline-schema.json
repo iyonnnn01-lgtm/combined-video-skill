@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Video Timeline Schema",
+  "type": "object",
+  "description": "Beat-by-beat storyboard schema for combined narration + 3D video skill",
+  "properties": {
+    "video_id": {"type": "string", "description": "Unique video identifier"},
+    "topic": {"type": "string", "description": "Video topic"},
+    "narration_script": {"type": "string", "description": "Full narration text"},
+    "audio_duration_seconds": {"type": "number", "description": "Measured or estimated audio duration"},
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "beat_index": {"type": "integer", "description": "Sequential beat number"},
+          "narration_text": {"type": "string", "description": " Narration text for this beat"},
+          "duration_seconds": {"type": "number", "description": "Target duration for this beat"},
+          "camera_angle": {"type": "string", "enum": ["establishing_3/4_isometric", "low_angle_closeup", "overhead_topdown", "side_crosssection", "follow_cam_chase"], "description": "Camera angle for this beat"},
+          "lighting_state": {"type": "string", "description": "Lighting configuration (daytime, evening, night, blueprint)"},
+          "transition_type": {"type": "string", "description": "Transition from previous beat (none, cutaway_dive, cloud_flythrough, hardcut)"},
+          "spawned_assets": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "3D assets spawned in this beat"
+          },
+          "vfx_effects": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Visual effects for this beat"
+          },
+          "caption_text": {"type": "string", "description": "Caption text for this beat (optional)"},
+          "caption_highlight_word": {"type": "string", "description": "Specific word to highlight in caption (optional)"}
+        },
+        "required": ["beat_index", "narration_text", "duration_seconds", "camera_angle", "lighting_state"]
+      },
+      "description": "Array of beats, each 3-7 seconds, total ≤90 seconds"
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "vertical_framing": {"type": "boolean", "description": "1080×1920 vertical framing respected"},
+        "no_unnecessary_hardcuts": {"type": "boolean", "description": "0 hard cuts unless blueprint cutaway"},
+        "subtle_motion_every_second": {"type": "boolean", "description": "Continuous subtle motion in every second"},
+        "dramatic_lighting_shift": {"type": "boolean", "description": "At least one dramatic lighting shift or reveal"},
+        "animatable_components": {"type": "boolean", "description": "Every narrated component has explicit animated entrance"},
+        "deterministic_playback": {"type": "boolean", "description": "Ready for lossless capture + FFmpeg MP4 mux"},
+        "numbers_spelled_out": {"type": "boolean", "description": "No digits 0-9 in narration"},
+        "tapi_ma_transitions": {"type": "boolean", "description": "Every beat transition uses 'tapi' or 'maka'"},
+        "story_shape_different": {"type": "boolean", "description": "Story shape differs from previous script"}
+      },
+      "description": "Verification checklist before finalization"
+    }
+  },
+  "required": ["topic", "narration_script", "audio_duration_seconds", "beats"]
+}
